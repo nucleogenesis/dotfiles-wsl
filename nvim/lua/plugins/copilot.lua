@@ -1,15 +1,13 @@
 return {
-  -- GitHub Copilot
+  -- GitHub Copilot — OFF by default. Check the agency's AI-tool policy first;
+  -- to turn it on, flip `enabled` and run :Copilot auth.
   {
     "zbirenbaum/copilot.lua",
+    enabled = false,
     cmd = "Copilot",
     event = "InsertEnter",
     config = function()
       require("copilot").setup({
-        -- Use Node 22 for Copilot (project may use different version)
-        -- Removed 2026-05-07: hardcoded volta path didn't exist; default uses `node` from PATH
-        -- (system node at /usr/bin/node is currently v22.22.0, which satisfies Copilot's >=18 requirement)
-        -- copilot_node_command = vim.fn.expand("~/.volta/tools/image/node/22.22.0/bin/node"),
         suggestion = {
           enabled = true,
           auto_trigger = true,

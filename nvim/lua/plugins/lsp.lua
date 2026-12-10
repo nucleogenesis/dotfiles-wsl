@@ -263,7 +263,6 @@ return {
         -- Markers are tried in order: a pnpm monorepo root first, else the nearest package.json.
         local root = vim.fs.root(0, { "pnpm-workspace.yaml", "package.json" }) or vim.fn.getcwd()
         local paths = {
-          -- root .. "/packages/kolibri-format/node_modules/.bin/eslint",
           root .. "/node_modules/.bin/eslint",
         }
         for _, path in ipairs(paths) do
@@ -326,7 +325,6 @@ return {
         -- Markers are tried in order: a pnpm monorepo root first, else the nearest package.json.
         local root = vim.fs.root(0, { "pnpm-workspace.yaml", "package.json" }) or vim.fn.getcwd()
         local paths = {
-          -- root .. "/packages/kolibri-format/node_modules/.bin/eslint",
           root .. "/node_modules/.bin/eslint",
         }
         for _, path in ipairs(paths) do

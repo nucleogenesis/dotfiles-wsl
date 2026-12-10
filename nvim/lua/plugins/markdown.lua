@@ -1,6 +1,6 @@
 return {
   -- render-markdown.nvim — in-buffer markdown rendering: styled headings,
-  -- checkboxes, tables, link concealment. Reading layer for the vaults.
+  -- checkboxes, tables, link concealment.
   -- Full-fidelity preview: <leader>mp pipes the file to glow in a tmux split.
   {
     "MeanderingProgrammer/render-markdown.nvim",

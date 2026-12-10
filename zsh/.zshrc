@@ -94,21 +94,6 @@ alias gh-worktree="uvx gh-worktree"
 alias ,ae="source .venv/bin/activate"
 alias ,de="deactivate"
 
-# Kolibri / Studio
-alias ,kpip="uv pip install -r requirements.txt; uv pip install -r requirements/base.txt; uv pip install -r requirements/test.txt; uv pip install -r requirements/dev.txt; uv pip install -e .;pre-commit install;pnpm i"
-alias ,kvenv="uv venv -p 3.9"
-alias ,ksetup=",kvenv;,ae;,kpip;"
-alias ,kps="ps aux | grep kolibri"
-alias ,spip="uv pip install -r requirements.txt; uv pip install -r requirements/base.txt; uv pip install -r requirements/test.txt; uv pip install -r requirements.txt; uv pip install -r requirements-dev.txt; uv pip install -e .;pre-commit install; pnpm i"
-alias ,svenv="uv venv -p 3.10"
-alias ,ssetup=",svenv;,ae;,spip;"
-
-alias ,cdle="cd ~/LE"
-alias ,cdk="cd ~/LE/repos/kolibri"
-alias ,cdds="cd ~/LE/repos/kolibri-design-system/"
-alias ,gbk="gh browse --repo learningequality/kolibri"
-alias ,gbs="gh browse --repo learningequality/studio"
-
 # Containers — uncomment whichever you end up running inside WSL
 # alias docker="podman"
 # alias docker-compose="podman-compose"

@@ -21,7 +21,7 @@ step "apt packages"
 sudo apt-get update
 sudo apt-get install -y \
   build-essential procps curl file git unzip zsh wslu \
-  libpq-dev    # psycopg builds (Studio / Postgres)
+  libpq-dev    # building psycopg against Postgres
 
 # ── 2. /etc/wsl.conf ───────────────────────────────────────────────
 step "/etc/wsl.conf"
