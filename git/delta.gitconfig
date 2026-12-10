@@ -1,4 +1,4 @@
-# Included from ~/.gitconfig by bootstrap.sh ([include] path = ...).
+# Included from ~/.gitconfig in SETUP.md step 8 ([include] path = ...).
 # Identity (user.name / user.email) stays in ~/.gitconfig, not here.
 
 [core]

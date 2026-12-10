@@ -1,33 +1,20 @@
 # dotfiles-wsl
 
-Work-laptop environment: WSL2 Ubuntu + zsh + tmux + neovim (Vue 3/TS + Django/uv).
+Work-laptop environment: WSL2 Ubuntu + zsh + tmux + neovim (Vue 3/TS + Django/uv) + starship.
 
-```sh
-git clone <this repo> ~/dotfiles && ~/dotfiles/bootstrap.sh
-```
-
-Then do the manual steps it prints at the end (.wslconfig, Nerd Font, `wsl --shutdown`).
+Setup is manual and step-by-step: **[SETUP.md](SETUP.md)**.
 
 ## Layout
 
-| Path | Linked to |
+| Path | Goes to |
 |---|---|
 | `zsh/.zshrc` | `~/.zshrc` (secrets / machine-local → `~/.zshrc.local`) |
 | `tmux/.tmux.conf`, `tmux/scratch.conf`, `tmux/scripts/` | `~/.tmux.conf`, `~/.tmux/…` |
 | `starship/starship.toml` | `~/.config/starship.toml` |
 | `nvim/` | `~/.config/nvim` |
 | `git/delta.gitconfig` | `[include]`d from `~/.gitconfig` |
-| `windows/wsl.conf` | copied to `/etc/wsl.conf` |
-| `windows/.wslconfig` | copy by hand to `C:\Users\<you>\.wslconfig` |
-| `Brewfile` | `brew bundle` |
-
-## Rules of thumb on WSL
-
-- **Code lives in `~/`**, never `/mnt/c/...`. Crossing the 9P boundary makes git/node_modules ~10× slower.
-- Windows PATH is **not** appended (`wsl.conf`); `explorer.exe`, `clip.exe`, `cmd.exe`, `powershell.exe`, `code` are shimmed in `~/.local/bin`. Add more there as needed.
-- **Clipboard**: copying (tmux copy-mode `y`, mouse select, nvim yank) goes out via OSC 52 to Windows Terminal. Paste from Windows with Ctrl+Shift+V. In nvim, `"+p` pastes nvim's own last yank (WT can't answer OSC 52 reads).
-- `,open <file|url>` / `$BROWSER` = `wslview` (Windows default app).
-- WSL stops the distro when idle → tmux server dies. `,tmux` + continuum + the resurrect hook bring sessions back.
+| `windows/wsl.conf` | `/etc/wsl.conf` |
+| `windows/.wslconfig` | `C:\Users\<you>\.wslconfig` |
 
 ## Shell keys
 
@@ -40,3 +27,7 @@ Then do the manual steps it prints at the end (.wslconfig, Nerd Font, `wsl --shu
 ## tmux keys (prefix `C-a`)
 
 `C-a Enter` sessionx · `C-a C-a` scratch popup · `C-a "`/`%` splits in cwd · `C-a C-s`/`C-r` resurrect save/restore · `C-h/j/k/l` across nvim splits and panes.
+
+## Clipboard
+
+Copying (tmux `y`, mouse select, nvim yank) reaches the Windows clipboard via OSC 52. Paste from Windows with Ctrl+Shift+V. Inside nvim, `"+p` pastes nvim's own last yank.

@@ -3,10 +3,9 @@
 
 # ── PATH ───────────────────────────────────────────────────────────
 [ -x /home/linuxbrew/.linuxbrew/bin/brew ] && eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
-export VOLTA_HOME="$HOME/.volta"
 export PNPM_HOME="$HOME/.local/share/pnpm"
 typeset -U path   # dedupe
-path=("$HOME/.local/bin" "$HOME/bin" "$VOLTA_HOME/bin" "$PNPM_HOME" $path)
+path=("$HOME/.local/bin" "$HOME/bin" "$PNPM_HOME" $path)
 
 # ── Env ────────────────────────────────────────────────────────────
 export EDITOR=nvim
@@ -59,16 +58,20 @@ bindkey -M menuselect '^[[Z' reverse-menu-complete   # Shift-Tab goes back
 
 # ── Tool integrations ──────────────────────────────────────────────
 command -v fzf      >/dev/null && source <(fzf --zsh)    # Ctrl-R history, Ctrl-T files, Alt-C cd. Tab is untouched unless you type **
+command -v mise     >/dev/null && eval "$(mise activate zsh)"     # node/pnpm versions (reads .nvmrc / .node-version)
 command -v zoxide   >/dev/null && eval "$(zoxide init zsh)"   # `z foo`, `zi` = interactive
 command -v direnv   >/dev/null && eval "$(direnv hook zsh)"
 command -v starship >/dev/null && eval "$(starship init zsh)"
 command -v uv       >/dev/null && eval "$(uv generate-shell-completion zsh)"
 
-if [ -n "$HOMEBREW_PREFIX" ]; then
-  [ -f "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ] && \
-    source "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
-  # → accepts the grey suggestion; Ctrl-F also works (emacs forward-char)
-fi
+# zsh plugins: from apt (/usr/share), or brew if that's where they ended up
+_zplug() {
+  local f
+  for f in "/usr/share/$1/$1.zsh" "${HOMEBREW_PREFIX:-/nonexistent}/share/$1/$1.zsh"; do
+    [ -f "$f" ] && { source "$f"; return; }
+  done
+}
+_zplug zsh-autosuggestions   # → or Ctrl-F accepts the grey suggestion
 
 # ── Core aliases ───────────────────────────────────────────────────
 alias ,,="source ~/.zshrc"
@@ -152,5 +155,4 @@ pj() {
 [ -f ~/.zshrc.local ] && source ~/.zshrc.local
 
 # Must be last: wraps every widget defined above.
-[ -n "$HOMEBREW_PREFIX" ] && [ -f "$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ] && \
-  source "$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+_zplug zsh-syntax-highlighting

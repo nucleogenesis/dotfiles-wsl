@@ -7,7 +7,7 @@ return {
     config = function()
       -- Install parsers
       -- Parsers are compiled locally: needs the `tree-sitter` CLI + a C compiler
-      -- (brew tree-sitter-cli, apt build-essential — both in bootstrap.sh).
+      -- (brew tree-sitter-cli, apt build-essential — SETUP.md steps 1 and 5).
       require("nvim-treesitter").install({
         "bash",
         "css",

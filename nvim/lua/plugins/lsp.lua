@@ -281,7 +281,7 @@ return {
           vue = { "eslint_fix" },
           json = { "prettier" },
           html = { "prettier" },
-          htmldjango = { "djlint" }, -- `uv tool install djlint` (bootstrap.sh)
+          htmldjango = { "djlint" }, -- `uv tool install djlint` (SETUP.md step 10)
           css = { "prettier" },
           markdown = { "prettier" },
           lua = { "stylua" },
