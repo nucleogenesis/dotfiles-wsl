@@ -2,9 +2,9 @@
 # Applies to the whole WSL2 VM. `wsl --shutdown` after editing.
 
 [wsl2]
-# localhost works both ways (Django :8000 / Vite dev server reachable from the
-# Windows browser, Windows services reachable from WSL); also behaves better on VPNs.
-networkingMode=mirrored
+# Mirrored networking is off: it can break loopback inside WSL on some Windows
+# setups. Default NAT mode still forwards Windows `localhost` to WSL dev servers.
+# networkingMode=mirrored
 # Cap the VM. Default is 50% of host RAM; set to taste for the laptop.
 memory=12GB
 swap=8GB

@@ -15,7 +15,7 @@ Where things come from:
 
 **Run** (PowerShell):
 ```powershell
-wsl --version     # want WSL 2.x (mirrored networking needs it)
+wsl --version     # want WSL 2.x
 wsl -l -v         # Ubuntu should show VERSION 2
 ```
 
@@ -82,7 +82,7 @@ echo $PATH | tr : '\n' | grep -c /mnt/c   # want 0 (Windows PATH no longer appen
 systemctl is-system-running                # "running" or "degraded" both fine
 ```
 
-**If it fails:** if networking is broken after the restart (often on a VPN), delete the `networkingMode=mirrored` line, `wsl --shutdown` again, and tell me what happened.
+Networking stays in WSL's default NAT mode (`networkingMode=mirrored` is commented out in `.wslconfig`).
 
 ---
 
@@ -268,7 +268,7 @@ The LSPs (pyright, ruff, vue_ls, ts_ls) install automatically via mason-lspconfi
 
 ## 14. End-to-end checks
 
-- `python3 -m http.server 8000`, then open http://localhost:8000 in the Windows browser. This confirms mirrored networking.
+- `python3 -m http.server 8000`, then `curl -sI http://127.0.0.1:8000` in another pane, then open http://localhost:8000 in the Windows browser. If the browser fails but curl works, try http://127.0.0.1:8000 or start the server with `--bind ::`.
 - `,open .` opens Explorer on the current directory. `,open https://example.com` opens the browser.
 - Keep all code under `~/` (e.g. `~/code/...`), never `/mnt/c`.
 
@@ -278,10 +278,10 @@ The LSPs (pyright, ruff, vue_ls, ts_ls) install automatically via mason-lspconfi
 
 Symptom: curl, git, brew, uv, npm and Mason all fail with `certificate verify failed`, `self-signed certificate in chain` or similar.
 
-1. Get the agency's root CA as a PEM/Base-64 file. Ask IT, or export it on Windows: `certmgr.msc` → Trusted Root Certification Authorities → find the proxy's CA (e.g. Zscaler) → Export → Base-64 X.509.
+1. Get the corporate root CA as a PEM/Base-64 file. Ask IT, or export it on Windows: `certmgr.msc` → Trusted Root Certification Authorities → find the proxy's CA (e.g. Zscaler) → Export → Base-64 X.509.
 2. Install it into Ubuntu:
    ```sh
-   sudo cp /mnt/c/path/to/agency-ca.cer /usr/local/share/ca-certificates/agency-ca.crt   # must end in .crt
+   sudo cp /mnt/c/path/to/corporate-ca.cer /usr/local/share/ca-certificates/corporate-ca.crt   # must end in .crt
    sudo update-ca-certificates     # should say "1 added"
    ```
 3. Point the tools that don't use the system store at it. Put these in `~/.zshrc.local`:
@@ -297,6 +297,7 @@ Bring me the exact error if a specific tool still fails after this.
 
 ## Appendix B: other known WSL annoyances
 
+- **Local servers unreachable, even `curl 127.0.0.1` inside WSL times out:** mirrored networking can break loopback on some Windows setups. Keep `networkingMode=mirrored` commented out, `wsl --shutdown`, and check that `wslinfo --networking-mode` says `nat`.
 - **Tab or command lookup is slow:** check that `/mnt/c` isn't back on PATH (step 3's check).
 - **Clock wrong after sleep** (git/TLS complain about time): `sudo hwclock -s`.
 - **WSL eats RAM:** lower `memory=` in `.wslconfig`, then `wsl --shutdown`.
