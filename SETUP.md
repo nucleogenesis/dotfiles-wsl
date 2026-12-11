@@ -289,7 +289,7 @@ Symptom: curl, git, brew, uv, npm and Mason all fail with `certificate verify fa
    export SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
    export REQUESTS_CA_BUNDLE=$SSL_CERT_FILE
    export NODE_EXTRA_CA_CERTS=$SSL_CERT_FILE
-   export UV_NATIVE_TLS=1
+   export UV_SYSTEM_CERTS=true      # uv: use the system trust store (UV_NATIVE_TLS is the deprecated name)
    ```
 4. If there's also an explicit proxy (IT will say), add `http_proxy`/`https_proxy`/`no_proxy` exports there too.
 
