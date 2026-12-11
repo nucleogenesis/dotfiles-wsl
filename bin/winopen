@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# winopen — open files, directories or URLs with the Windows default handler.
+# Replaces wslu's `wslview` (wslu is unmaintained and gone from Ubuntu 26.04).
+#   winopen                 → Explorer on the current dir
+#   winopen file.pdf dir/   → default Windows app / Explorer
+#   winopen https://…       → default Windows browser
+# Also used as $BROWSER (gh browse, gh auth login, etc).
+set -u
+EXPLORER=/mnt/c/Windows/explorer.exe
+[ $# -eq 0 ] && set -- .
+rc=0
+for arg in "$@"; do
+  case "$arg" in
+    *://*|mailto:*) target="$arg" ;;
+    *)
+      if [ ! -e "$arg" ]; then echo "winopen: no such file: $arg" >&2; rc=1; continue; fi
+      target="$(wslpath -w "$(realpath -- "$arg")")"
+      ;;
+  esac
+  # explorer.exe exits 1 even when it succeeds, so its status is meaningless
+  "$EXPLORER" "$target" || true
+done
+exit $rc

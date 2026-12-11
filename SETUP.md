@@ -21,7 +21,7 @@ wsl -l -v         # Ubuntu should show VERSION 2
 
 **Run** (Ubuntu):
 ```sh
-lsb_release -rs                         # 24.04 assumed below
+lsb_release -rs                         # 24.04 or 26.04 both fine
 curl -sSI https://github.com | head -1  # want: HTTP/2 200
 ```
 
@@ -35,7 +35,7 @@ curl -sSI https://github.com | head -1  # want: HTTP/2 200
 ```sh
 sudo apt update && sudo apt upgrade -y
 sudo apt install -y \
-  build-essential procps curl file git unzip wslu libpq-dev \
+  build-essential procps curl file git unzip libpq-dev \
   zsh zsh-autosuggestions zsh-syntax-highlighting tmux \
   ripgrep fd-find bat eza zoxide jq git-delta direnv gh btop
 ```
@@ -95,6 +95,7 @@ The Windows PATH is gone, so link the few Windows tools you want back, plus the 
 mkdir -p ~/.local/bin && cd ~/.local/bin
 ln -sf /usr/bin/batcat bat
 ln -sf /usr/bin/fdfind fd
+ln -sf ~/dotfiles/bin/winopen winopen      # opens files/URLs on Windows (replaces wslu, which 26.04 dropped)
 ln -sf /mnt/c/Windows/explorer.exe explorer.exe
 ln -sf /mnt/c/Windows/System32/clip.exe clip.exe
 ln -sf /mnt/c/Windows/System32/cmd.exe cmd.exe
@@ -177,7 +178,7 @@ Close the terminal tab and open a new one.
 git config --global user.name  "<your name>"
 git config --global user.email "<work email>"
 git config --global --add include.path ~/dotfiles/git/delta.gitconfig
-gh auth login        # GitHub.com → SSH → generate a new key → browser login (opens Windows browser via wslview)
+gh auth login        # GitHub.com → SSH → generate a new key → browser login (opens the Windows browser via winopen)
 ```
 Optional: push to the dotfiles repo over SSH from now on:
 ```sh
@@ -186,7 +187,7 @@ git -C ~/dotfiles remote set-url origin git@github.com:nucleogenesis/dotfiles-ws
 
 **Check:** `git config --get core.pager` → `delta`; `ssh -T git@github.com` greets you by username.
 
-**If it fails:** if `gh auth login` can't open a browser, `BROWSER=wslview` isn't set yet (are you in zsh?). Otherwise copy the URL it prints into your browser.
+**If it fails:** if `gh auth login` can't open a browser, `BROWSER=winopen` isn't set yet (are you in zsh?). Otherwise copy the URL it prints into your browser.
 
 ---
 

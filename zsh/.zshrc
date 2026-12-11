@@ -11,7 +11,7 @@ path=("$HOME/.local/bin" "$HOME/bin" "$PNPM_HOME" $path)
 export EDITOR=nvim
 export VISUAL=nvim
 export LC_COLLATE=C
-export BROWSER=wslview          # wslu: gh browse / gh auth open the Windows browser
+export BROWSER=winopen          # ~/dotfiles/bin/winopen: gh browse / gh auth open the Windows browser
 export FZF_DEFAULT_OPTS="--height=40% --reverse --border"
 export FZF_DEFAULT_COMMAND="fd --type f --hidden --exclude .git"
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
@@ -81,7 +81,7 @@ alias ,la="eza -alh --git --group-directories-first"
 alias ,ll="eza -lh --git --group-directories-first"
 alias ,lt="eza --tree --level=2 --git-ignore"
 alias cat="bat --paging=never --style=plain"
-alias ,open="wslview"            # open file/URL with the Windows default app
+alias ,open="winopen"            # open file/dir/URL with the Windows default app
 alias ,explorer="explorer.exe ."  # current dir in Windows Explorer
 
 alias ,cc="claude"
