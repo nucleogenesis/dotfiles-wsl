@@ -1,5 +1,5 @@
 return {
-  -- GitHub Copilot — OFF by default. Check the agency's AI-tool policy first;
+  -- GitHub Copilot — OFF by default. Check your employer's AI-tool policy first;
   -- to turn it on, flip `enabled` and run :Copilot auth.
   {
     "zbirenbaum/copilot.lua",
